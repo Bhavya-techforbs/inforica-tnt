@@ -1,0 +1,30 @@
+{
+  "name": "Time-N-Trace",
+  "short_name": "TNT",
+  "description": "Time and attendance tracking system",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FCFBFF",
+  "theme_color": "#BD9CF5",
+  "icons": [
+    {
+      "src": "/tnt logos/inforica.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/tnt logos/inforica.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/tnt logos/inforica.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

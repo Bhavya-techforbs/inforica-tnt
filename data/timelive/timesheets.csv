@@ -1,0 +1,86 @@
+﻿Selected Filters,,,,,,,,,,,,
+Start Date : 01/01/2026,,,,,,,,,,,,
+End Date : 31/12/2026,,,,,,,,,,,,
+Employees : 3 Employee(s) selected,,,,,,,,,,,,
+Projects : 10 Project(s) selected,,,,,,,,,,,,
+Project Tasks : 60 Project task(s) selected,,,,,,,,,,,,
+Timesheet Period Type :  Entered Periods,,,,,,,,,,,,
+Report Type :  Detailed,,,,,,,,,,,,
+Detail Timesheet Report,,,,,,,,,,,,
+Employee Name,Date,Project Name,Task Name,Work Type,Hours,Duration,Description,Cost Center,Approval Status,Submitted,Approved,Rejected
+Karan Desai,,,,,,,,,,,,
+,01/06/2026,	NovaMart Online Store,Develop Product Search and Category Filters,Standard,0.03,00:02,,,Submitted,Yes,No,No
+,01/06/2026,	EduVista Learning Platform,Develop Course Management Dashboard  ,Standard,2.00,02:00,,,Submitted,Yes,No,No
+,01/06/2026,	SecureCore Security Dashboard,Perform Security Testing and Vulnerability Checks,Standard,1.00,01:00,,,Submitted,Yes,No,No
+,02/06/2026,SkyBridge Logistics Portal,Develop Shipment Tracking and Live Status Module,Standard,3.00,03:00,,,Submitted,Yes,No,No
+,02/06/2026,	GreenField E-Commerce,Checkout and Payment Integration,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,03/06/2026,FreshBite Food Delivery,Develop Restaurant Listing and Discovery Module,Standard,3.00,03:00,,,Submitted,Yes,No,No
+,03/06/2026,	UrbanNest Property Portal,Implement Property Favorites and Saved Searches,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,04/06/2026,	SecureCore Security Dashboard,Perform Security Testing and Vulnerability Checks,Standard,2.00,02:00,,,Submitted,Yes,No,No
+,04/06/2026,	PrimeCare Health Portal,Implement Health Reports and Notification System,Standard,1.00,01:00,,,Submitted,Yes,No,No
+,05/06/2026,	UrbanNest Property Portal,Develop Property Listing and Search Module,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,06/07/2026,	GreenField E-Commerce,Develop Order Tracking and Notifications,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,07/07/2026,	GreenField E-Commerce,Develop Order Tracking and Notifications,Standard,6.00,06:00,,,Submitted,Yes,No,No
+,08/07/2026,SkyBridge Logistics Portal,Build Warehouse and Inventory Management Module,Standard,12.00,12:00,,,Submitted,Yes,No,No
+,09/07/2026,	GreenField E-Commerce,Develop Order Tracking and Notifications,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,09/07/2026,	SecureCore Security Dashboard,Build Security Reports and Analytics,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,10/07/2026,SkyBridge Logistics Portal,Build Warehouse and Inventory Management Module,Standard,5.00,05:00,,,Submitted,Yes,No,No
+,03/08/2026,	BlueWave Website,Integrate Contact Form with Validation,Standard,12.00,12:00,,,Submitted,Yes,No,No
+,04/08/2026,	PrimeCare Health Portal,Implement Online Consultation and Video Calling,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,05/08/2026,	SecureCore Security Dashboard,Develop Activity Logs and Audit Tracking,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,06/08/2026,SkyBridge Logistics Portal,Develop Logistics Reports and Performance Analytics Module,Standard,3.00,03:00,,,Submitted,Yes,No,No
+,21/09/2026,	NovaMart Online Store,Build Customer Reviews and Ratings,Standard,12.00,12:00,,,Submitted,Yes,No,No
+,22/09/2026,	EduVista Learning Platform,Complete Responsive Testing,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,22/09/2026,	PrimeCare Health Portal,Implement Online Consultation and Video Calling,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,24/09/2026,FreshBite Food Delivery,Develop Menu Management and Food Item Details,Standard,6.00,06:00,,,Submitted,Yes,No,No
+,16/11/2026,SkyBridge Logistics Portal,Develop Shipment Tracking and Live Status Module,Standard,12.00,12:00,,,Submitted,Yes,No,No
+,16/11/2026,	GreenField E-Commerce,Develop Order Tracking and Notifications,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,16/11/2026,	UrbanNest Property Portal,Implement Property Inquiry and Contact Forms,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,17/11/2026,	UrbanNest Property Portal,Implement Property Inquiry and Contact Forms,Standard,0.10,00:06,,,Submitted,Yes,No,No
+,17/11/2026,	GreenField E-Commerce,Develop Order Tracking and Notifications,Standard,6.00,06:00,,,Submitted,Yes,No,No
+,18/11/2026,SkyBridge Logistics Portal,Develop Shipment Tracking and Live Status Module,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,19/11/2026,	GreenField E-Commerce,Develop Order Tracking and Notifications,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,20/11/2026,	UrbanNest Property Portal,Implement Property Inquiry and Contact Forms,Standard,0.00,00:00,,,Submitted,Yes,No,No
+,,,,,166.13,,,,,,,
+Rahul Mehta,,,,,,,,,,,,
+,20/07/2026,	UrbanNest Property Portal,Develop Property Listing and Search Module,Standard,2.00,02:00,,,Submitted,Yes,No,No
+,21/07/2026,SkyBridge Logistics Portal,Build Warehouse and Inventory Management Module,Standard,6.00,06:00,,,Submitted,Yes,No,No
+,21/07/2026,	GreenField E-Commerce,Develop Inventory and Stock Management,Standard,0.07,00:04,,,Submitted,Yes,No,No
+,22/07/2026,	PrimeCare Health Portal,Design Patient Registration and Login Module,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,24/07/2026,	GreenField E-Commerce,Develop Inventory and Stock Management,Standard,16.00,16:00,,,Submitted,Yes,No,No
+,10/08/2026,	NovaMart Online Store,Develop Product Search and Category Filters,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,11/08/2026,	PrimeCare Health Portal,Implement Online Consultation and Video Calling,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,12/08/2026,	UrbanNest Property Portal,Build Property Agent Profiles and Management,Standard,16.00,16:00,,,Submitted,Yes,No,No
+,14/08/2026,SkyBridge Logistics Portal,Develop Delivery Proof and Confirmation Module,Standard,3.00,03:00,,,Submitted,Yes,No,No
+,07/09/2026,	NovaMart Online Store,Build Customer Reviews and Ratings,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,08/09/2026,	BlueWave Website,Create Responsive Homepage Layout,Standard,2.00,02:00,,,Submitted,Yes,No,No
+,09/09/2026,FreshBite Food Delivery,Implement Customer Ratings and Feedback Module,Standard,2.00,02:00,,,Submitted,Yes,No,No
+,11/09/2026,TravelSphere Booking Portal,Develop Flight Search and Booking Module,Standard,12.00,12:00,,,Submitted,Yes,No,No
+,16/11/2026,FreshBite Food Delivery,Implement Customer Ratings and Feedback Module,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,16/11/2026,	PrimeCare Health Portal,Develop Prescription and Medication Management,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,17/11/2026,FreshBite Food Delivery,Implement Customer Ratings and Feedback Module,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,17/11/2026,TravelSphere Booking Portal,Develop Destination Search and Exploration Module,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,18/11/2026,	PrimeCare Health Portal,Develop Prescription and Medication Management,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,18/11/2026,	GreenField E-Commerce,Develop Order Tracking and Notifications,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,19/11/2026,FreshBite Food Delivery,Implement Customer Ratings and Feedback Module,Standard,4.00,04:00,,,Submitted,Yes,No,No
+,20/11/2026,TravelSphere Booking Portal,Develop Destination Search and Exploration Module,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,,,,,123.07,,,,,,,
+ye foxe,,,,,,,,,,,,
+,16/11/2026,	BlueWave Website,Create Responsive Homepage Layout,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,16/11/2026,	EduVista Learning Platform,Develop Course Management Dashboard  ,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,16/11/2026,	SecureCore Security Dashboard,Build Security Reports and Analytics,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,17/11/2026,	SecureCore Security Dashboard,Build Security Reports and Analytics,Standard,0.00,00:00,,,Submitted,Yes,No,No
+,17/11/2026,	BlueWave Website,Create Responsive Homepage Layout,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,17/11/2026,	EduVista Learning Platform,Develop Course Management Dashboard  ,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,18/11/2026,	BlueWave Website,Create Responsive Homepage Layout,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,18/11/2026,	EduVista Learning Platform,Develop Course Management Dashboard  ,Standard,0.00,00:00,,,Submitted,Yes,No,No
+,18/11/2026,	SecureCore Security Dashboard,Build Security Reports and Analytics,Standard,0.00,00:00,,,Submitted,Yes,No,No
+,19/11/2026,	SecureCore Security Dashboard,Build Security Reports and Analytics,Standard,0.00,00:00,,,Submitted,Yes,No,No
+,19/11/2026,	EduVista Learning Platform,Develop Course Management Dashboard  ,Standard,0.00,00:00,,,Submitted,Yes,No,No
+,19/11/2026,	BlueWave Website,Create Responsive Homepage Layout,Standard,0.00,00:00,,,Submitted,Yes,No,No
+,20/11/2026,	BlueWave Website,Create Responsive Homepage Layout,Standard,0.00,00:00,,,Submitted,Yes,No,No
+,20/11/2026,	EduVista Learning Platform,Develop Course Management Dashboard  ,Standard,0.00,00:00,,,Submitted,Yes,No,No
+,20/11/2026,	SecureCore Security Dashboard,Build Security Reports and Analytics,Standard,8.00,08:00,,,Submitted,Yes,No,No
+,,,,,56.00,,,,,,,
+Full Summary,,,,,345.20,,,,,,,
+,,,,,,,,,,,Page 1 of 1,

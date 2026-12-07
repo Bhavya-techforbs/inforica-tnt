@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Base (light) theme configurations */
+:root {
+  /* Core UI Colors */
+  --background: #ffffff; /* Main webpage background color (light mode) */
+  --foreground: #111111; /* Main text color for high readability (light mode) */
+  --card: #ffffff; /* Background color of boxes, cards, modals, and container panels (light mode) */
+  --card-subtle: #f7f9fc; /* Secondary container or table header background (light mode) */
+  --card-foreground: #111111; /* Text color inside boxes, cards, and modals (light mode) */
+  --border: #e8f3fc; /* Border color for inputs, dividers, card outlines, and table lines (light mode) */
+  --muted: #4a5568; /* Secondary/dimmed text color for subheadings, descriptions, and captions (light mode) */
+
+  /* Main Theme Accents (Primary: #0078d4) */
+  --accent-50: #f0f6fc; /* Lightest alert/badge background tint */
+  --accent-100: #e8f3fc; /* Soft background for active/focused states or pill badges */
+  --accent-200: #d3e7fa; /* Highlight background or light accent border */
+  --accent-300: #a8d2f7; /* Subtle accent borders or indicators */
+  --accent-400: #60b4ff; /* Hover state for primary buttons or active focus outlines */
+  --accent-500: #0078d4; /* Primary theme color - used for buttons, active links, main indicators, and spinners */
+  --accent-600: #0067b8; /* Hover/active background for solid buttons */
+  --accent-700: #005699; /* Solid accent text color or click states */
+  --accent-800: #004275; /* Darker accent text for alert boxes */
+  --accent-900: #003055; /* Deep accent blue for high contrast text or dark alerts */
+  --accent-950: #001b33; /* Deepest accent background container */
+
+  /* Brand Logo & Accent Gold/Yellow */
+  --gold: #fdc52d;
+  --gold-hover: #e5b128;
+  --gold-subtle: rgba(253, 197, 45, 0.15);
+  --warning: #fdc52d;
+
+  /* Task page overrides */
+  --task-title: #000000;
+}
+
+/* Explicit dark theme via data-theme (controlled by theme toggle) */
+:root[data-theme="dark"] {
+  /* Core UI Colors */
+  --background: #1a2236; /* Main webpage background color (dark mode) */
+  --foreground: #f0f6fc; /* Main text color for high readability (dark mode) */
+  --card: #202a42; /* Background color of boxes, cards, modals, and container panels (dark mode) */
+  --card-subtle: #1e263c; /* Secondary container or header background (dark mode) */
+  --card-foreground: #f0f6fc; /* Text color inside boxes, cards, and modals (dark mode) */
+  --border: #334366; /* Border color for inputs, dividers, card outlines, and table lines (dark mode) */
+  --muted: #8fa0bd; /* Secondary/dimmed text color for subheadings, descriptions, and captions (dark mode) */
+
+  /* Main Theme Accents for Dark Mode */
+  --accent-50: #142238; /* Deepest accent background tint for dark mode badges */
+  --accent-100: #182d4b; /* Soft accent background for active tags/chips in dark mode */
+  --accent-200: #1c3b66; /* Dark highlight background or accent border */
+  --accent-300: #224b82; /* Subtle accent borders/indicators in dark mode */
+  --accent-400: #60b4ff; /* Softer accent text / light hover actions */
+  --accent-500: #0078d4; /* Primary theme color for buttons & active states in dark mode */
+  --accent-600: #298be6; /* Hover state for buttons/links in dark mode */
+  --accent-700: #60b4ff; /* Text color for prominent links or details in dark mode */
+  --accent-800: #e8f3fc; /* Soft contrast text */
+  --accent-900: #f0f6fc; /* High contrast text overlay */
+  --accent-950: #ffffff; /* Brightest contrast text inside dark components */
+
+  /* Brand Logo & Accent Gold/Yellow */
+  --gold: #fdc52d;
+  --gold-hover: #f3be32;
+  --gold-subtle: rgba(253, 197, 45, 0.18);
+  --warning: #fdc52d;
+
+  /* Task page overrides */
+  --task-title: #ffffff;
+}
+
+/* Default is light theme. Dark theme is activated exclusively via [data-theme="dark"] */
+/*
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --background: #1a2236;
+    --foreground: #f0f6fc;
+    --card: #202a42;
+    --card-subtle: #1e263c;
+    --card-foreground: #f0f6fc;
+    --border: #334366;
+    --muted: #8fa0bd;
+
+    --accent-50: #142238;
+    --accent-100: #182d4b;
+    --accent-200: #1c3b66;
+    --accent-300: #224b82;
+    --accent-400: #60b4ff;
+    --accent-500: #0078d4;
+    --accent-600: #298be6;
+    --accent-700: #60b4ff;
+    --accent-800: #e8f3fc;
+    --accent-900: #f0f6fc;
+    --accent-950: #ffffff;
+
+    --gold: #fdc52d;
+    --gold-hover: #f3be32;
+    --gold-subtle: rgba(253, 197, 45, 0.18);
+    --warning: #fdc52d;
+
+    --task-title: #ffffff;
+  }
+}
+*/
+
+/* Expose custom variables to Tailwind CSS v4 as theme tokens */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-subtle: var(--card-subtle);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+
+  --color-primary: var(--accent-500);
+  --color-accent: var(--accent-500);
+  --color-warning: var(--warning);
+
+  /* Gold & brand yellow colors */
+  --color-gold: var(--gold);
+  --color-brand-gold: var(--gold);
+  --color-amber-500: var(--gold);
+  --color-yellow-400: #fed766;
+  --color-yellow-500: var(--gold);
+
+  /* Map the default emerald classes to our custom accent variables */
+  --color-emerald-50: var(--accent-50);
+  --color-emerald-100: var(--accent-100);
+  --color-emerald-200: var(--accent-200);
+  --color-emerald-300: var(--accent-300);
+  --color-emerald-400: var(--accent-400);
+  --color-emerald-500: var(--accent-500);
+  --color-emerald-600: var(--accent-600);
+  --color-emerald-700: var(--accent-700);
+  --color-emerald-800: var(--accent-800);
+  --color-emerald-900: var(--accent-900);
+  --color-emerald-950: var(--accent-950);
+
+  /* Map blue classes to ensure consistent primary accents throughout */
+  --color-blue-50: var(--accent-50);
+  --color-blue-100: var(--accent-100);
+  --color-blue-200: var(--accent-200);
+  --color-blue-300: var(--accent-300);
+  --color-blue-400: var(--accent-400);
+  --color-blue-500: var(--accent-500);
+  --color-blue-600: var(--accent-600);
+  --color-blue-700: var(--accent-700);
+  --color-blue-800: var(--accent-800);
+  --color-blue-900: var(--accent-900);
+  --color-blue-950: var(--accent-950);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-task-title: var(--task-title);
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Theme-specific logo visibility */
+.theme-logo-light {
+  display: block;
+}
+.theme-logo-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-logo-light {
+  display: none;
+}
+:root[data-theme="dark"] .theme-logo-dark {
+  display: block;
+}
+
+/* Button click & active rules: when clicking on any button, text color must be #ffffff */
+button:active,
+button:active *,
+button[aria-pressed="true"],
+button[aria-pressed="true"] *,
+button[aria-selected="true"],
+button[aria-selected="true"] *,
+button.bg-emerald-500,
+button.bg-emerald-500 *,
+button.bg-emerald-600,
+button.bg-emerald-600 *,
+button.bg-primary,
+button.bg-primary *,
+button.bg-blue-500,
+button.bg-blue-500 *,
+a.bg-emerald-500,
+a.bg-emerald-500 *,
+a.bg-emerald-600,
+a.bg-emerald-600 *,
+a.bg-primary,
+a.bg-primary *,
+a.bg-blue-500,
+a.bg-blue-500 * {
+  color: #ffffff !important;
+}
+
+/* Ensure SVG icons inside clicked or primary buttons also stay white */
+button:active svg,
+button:active svg *,
+button.bg-emerald-500 svg,
+button.bg-emerald-500 svg *,
+button.bg-emerald-600 svg,
+button.bg-emerald-600 svg *,
+a.bg-emerald-500 svg,
+a.bg-emerald-500 svg * {
+  color: #ffffff !important;
+  stroke: #ffffff;
+}
+
+/* Brand Gold utility helpers */
+.bg-gold {
+  background-color: var(--gold) !important;
+  color: #111111 !important;
+}
+.bg-gold-subtle {
+  background-color: var(--gold-subtle) !important;
+}
+.text-gold {
+  color: var(--gold) !important;
+}
+.border-gold {
+  border-color: var(--gold) !important;
+}
+
+/* Ensure all buttons, links, and interactive elements show a pointer cursor on hover */
+button,
+a,
+select,
+label,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+}
+
+/* Ensure disabled elements show a not-allowed cursor */
+button:disabled,
+button[disabled],
+a[disabled],
+input:disabled,
+input[disabled],
+[role="button"]:disabled,
+.cursor-not-allowed {
+  cursor: not-allowed !important;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

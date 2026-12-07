@@ -1,0 +1,353 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Organization {
+  id                String       @id @default(uuid())
+  name              String       @db.VarChar(100)
+  slug              String       @unique @db.VarChar(100)
+  domain            String?      @db.VarChar(100)
+  microsoftTenantId String?      @unique @db.VarChar(100)
+  googleDomain      String?      @db.VarChar(100)
+  logoUrl           String?      @db.VarChar(500)
+  status            String       @default("ACTIVE") @db.VarChar(20)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt @default(now())
+
+  // SaaS Subscription Engine
+  subscriptionPlan        String       @default("TRIAL") @db.VarChar(50)
+  subscriptionStatus      String       @default("TRIALING") @db.VarChar(50)
+  trialEndsAt             DateTime?
+  subscriptionStartedAt   DateTime?
+  subscriptionEndsAt      DateTime?
+  maxSeats                Int          @default(10)
+  lastTrialNotificationDay Int         @default(0)
+
+  employees         Employee[]
+  departments       Department[]
+  locations         Location[]
+  clients           Client[]
+  projects          Project[]
+  tasks             Task[]
+  timesheets        Timesheet[]
+}
+
+model Employee {
+  id                 Int            @id @default(autoincrement())
+  firstName          String         @db.VarChar(100)
+  lastName           String         @db.VarChar(100)
+  middleName         String?        @db.VarChar(100)
+  timeliveId         Int?           @unique
+  email              String         @unique
+  password           String
+  role               String         @default("employee")
+  code               String?
+  department         String?
+  location           String?
+  shift              String?        @default("N/A")
+  address            String?
+  city               String?
+  stateRegion        String?
+  country            String?
+  zip                String?
+  phone              String?
+  hireDate           String?
+  terminationDate    String?
+  dob                String?
+  workType           String?
+  billingType        String?
+  employeeRate       String?
+  employeeCurrency   String?        @default("USD")
+  billingRateType    String?
+  billingCurrency    String?        @default("USD")
+  billingStart       String?
+  billingEnd         String?
+  avatarUrl          String?
+  emailNotifications Boolean        @default(true)
+  taskAssignmentNotifications Boolean @default(true)
+  taskUpdateNotifications     Boolean @default(true)
+  taskStatusNotifications     Boolean @default(true)
+  taskMentionNotifications    Boolean @default(true)
+  weeklyReport                Boolean @default(false)
+  securityAlerts              Boolean @default(true)
+  twoFactorEnabled            Boolean @default(false)
+  twoFactorOtp       String?
+  twoFactorOtpExpires DateTime?
+  setupToken         String?        @unique
+  setupTokenExpires  DateTime?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt @default(now())
+  
+  organizationId     String?
+  organization       Organization?  @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+
+  authProvider       String         @default("LOCAL") @db.VarChar(20)
+  microsoftOid       String?        @db.VarChar(100)
+  googleSub          String?        @db.VarChar(100)
+
+  departmentId       Int?
+  dept               Department?    @relation(fields: [departmentId], references: [id])
+
+  locationId         Int?
+  locationRel        Location?      @relation(fields: [locationId], references: [id])
+
+  managedProjects    Project[]      @relation("ProjectManager")
+  ledProjects        Project[]      @relation("ProjectTeamLead")
+  teams              Project[]      @relation("TeamMembers")
+  tasks              Task[]         @relation("AssigneeTasks")
+  timesheets         Timesheet[]
+  notifications      Notification[]
+  trashItems         Trash[]
+  dailyTimes         DailyTime[]
+  comments           TaskComment[]
+
+  teamsIntegration   TeamsIntegration?
+
+  clientId           Int?
+  client             Client?        @relation("ClientEmployees", fields: [clientId], references: [id])
+  coordinatedProjects Project[]     @relation("ProjectCoordinator")
+}
+
+model Department {
+  id             Int           @id @default(autoincrement())
+  name           String        @db.VarChar(100)
+  code           String?       @db.VarChar(50)
+  timeliveId     Int?          @unique
+  description    String?
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt @default(now())
+  employees      Employee[]
+
+  @@unique([name, organizationId])
+}
+
+model Location {
+  id             Int           @id @default(autoincrement())
+  name           String        @db.VarChar(100)
+  timeliveId     Int?          @unique
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt @default(now())
+  employees      Employee[]
+
+  @@unique([name, organizationId])
+}
+
+model Client {
+  id             Int           @id @default(autoincrement())
+  name           String        @db.VarChar(191)
+  nickname       String?       @db.VarChar(191)
+  timeliveId     Int?          @unique
+  email          String?
+  country        String?
+  address        String?       @db.VarChar(500)
+  address2       String?       @db.VarChar(500)
+  city           String?
+  stateRegion    String?
+  zip            String?
+  contactNumber  String?
+  telephone2     String?       @db.VarChar(50)
+  fax            String?       @db.VarChar(50)
+  website        String?       @db.VarChar(255)
+  notes          String?       @db.Text
+  defaultRate    String?
+  fixedBidMode   Boolean       @default(false)
+  status         String        @default("Active")
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt @default(now())
+  projects       Project[]
+  employees      Employee[]    @relation("ClientEmployees")
+}
+
+model Project {
+  id                 Int           @id @default(autoincrement())
+  name               String        @db.VarChar(191)
+  code               String        @db.VarChar(191)
+  timeliveId         Int?          @unique
+  organizationId     String?
+  organization       Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  clientId           Int
+  client             Client        @relation(fields: [clientId], references: [id])
+  clientName         String        @db.VarChar(191)
+  teamLeadId         Int?
+  teamLead           Employee?     @relation("ProjectTeamLead", fields: [teamLeadId], references: [id])
+  managerId          Int?
+  manager            Employee?     @relation("ProjectManager", fields: [managerId], references: [id])
+  coordinatorId      Int?
+  coordinator        Employee?     @relation("ProjectCoordinator", fields: [coordinatorId], references: [id])
+  defaultBillingRate String?
+  billingType        String?
+  projectType        String?       @db.VarChar(100)
+  estimatedDuration  Float?
+  isDisabled         Boolean       @default(false)
+  fixedCost          String?
+  startDate          DateTime?     @db.Date
+  endDate            DateTime?     @db.Date
+  invoiceFileName    String?
+  description        String?       @db.Text
+  duration           String?
+  estimatedCost      String?
+  status             String        @default("Active")
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  
+  teamMembers        Employee[]    @relation("TeamMembers")
+  tasks              Task[]
+
+  @@unique([code, organizationId])
+}
+
+model Task {
+  id                  Int           @id @default(autoincrement())
+  projectId           Int
+  project             Project       @relation(fields: [projectId], references: [id])
+  projectName         String        @db.VarChar(191)
+  organizationId      String?
+  organization        Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name                String        @db.VarChar(191)
+  code                String?       @db.VarChar(50)
+  workedHours         Float         @default(0)
+  estimatedHours      Float?        @default(0)
+  startDate           DateTime      @db.Date
+  dueDate             DateTime?     @db.Date
+  reportedTo          String?
+  status              String        @default("Not Started")
+  priority            String        @default("Medium")
+  taskType            String?       @db.VarChar(50)
+  milestone           String?       @db.VarChar(100)
+  completedPercent    Float?        @default(0)
+  isCompleted         Boolean       @default(false)
+  estimatedCost       Float?
+  actualCost          Float?
+  billableHours       Float?
+  nonBillableHours    Float?
+  duration            String?
+  description         String?       @db.Text
+  workDescription     String?       @db.VarChar(1250)
+  attachmentFileNames Json          @default("[]")
+  billingType         String        @default("billable")
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt @default(now())
+  
+  assignees    Employee[]          @relation("AssigneeTasks")
+  comments     TaskComment[]
+  activities   TaskActivity[]
+}
+
+model Timesheet {
+  id               Int           @id @default(autoincrement())
+  employeeId       Int
+  employee         Employee      @relation(fields: [employeeId], references: [id])
+  organizationId   String?
+  organization     Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  timeliveId       Int?          @unique
+  weekStart        DateTime      @db.Date
+  status           String        @default("Not Submitted")
+  rejectionComment String?       @db.VarChar(1250)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt @default(now())
+
+  @@unique([employeeId, weekStart])
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      Employee @relation(fields: [userId], references: [id])
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Trash {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  user       Employee @relation(fields: [userId], references: [id])
+  entityType String
+  entityId   Int
+  entityData Json
+  createdAt  DateTime @default(now())
+}
+
+model DailyTime {
+  id              Int       @id @default(autoincrement())
+  employeeId      Int
+  employee        Employee  @relation(fields: [employeeId], references: [id])
+  date            DateTime  @db.Date
+  status          String    @default("Not Started")
+  totalSeconds    Int       @default(0)
+  lastClockInTime DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt @default(now())
+
+  @@unique([employeeId, date])
+}
+
+model TaskComment {
+  id                  Int      @id @default(autoincrement())
+  taskId              Int
+  task                Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  authorId            Int
+  author              Employee @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  content             String   @db.VarChar(1250)
+  attachmentFileNames Json     @default("[]")
+  replyToId           Int?
+  reactions           Json     @default("[]")
+  seenBy              Json     @default("[]")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt @default(now())
+}
+
+model TaskActivity {
+  id        Int      @id @default(autoincrement())
+  taskId    Int
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  userName  String
+  action    String
+  details   String
+  createdAt DateTime @default(now())
+}
+
+model TeamsIntegration {
+  id             Int       @id @default(autoincrement())
+  employeeId     Int       @unique
+  employee       Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  teamsUserId    String    @unique
+  teamsUserName  String?
+  teamsTenantId  String?
+  conversationId String?   @db.VarChar(500)
+  serviceUrl     String?   @db.VarChar(500)
+  pairingCode    String?   @db.VarChar(50)
+  pairingExpires DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt @default(now())
+}
+
+model TimesheetSubmissionLog {
+  id                Int      @id @default(autoincrement())
+  timesheetId       Int?
+  employeeId        Int
+  submittedByUserId Int?
+  weekStart         DateTime @db.Date
+  submittedAt       DateTime @default(now())
+  totalHours        Float    @default(0)
+  taskCount         Int      @default(0)
+  projectCount      Int      @default(0)
+  status            String   @default("Submitted") @db.VarChar(50)
+  note              String?  @db.VarChar(500)
+  createdAt         DateTime @default(now())
+
+  @@index([employeeId])
+  @@index([weekStart])
+  @@index([submittedAt])
+}

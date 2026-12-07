@@ -1,0 +1,49 @@
+services:
+  timey-db:
+    image: mysql:8.0
+    container_name: timey-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: TimeAuraTF2k26!
+      MYSQL_DATABASE: timey_db
+      MYSQL_USER: timeaura_user
+      MYSQL_PASSWORD: TimeAuraTF2k26!
+    ports:
+      - "3306:3306"
+    volumes:
+      - timey_mysqldata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u timeaura_user -pTimeAuraTF2k26!"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  timey-app:
+    image: timey-app:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        DATABASE_URL: "mysql://timeaura_user:TimeAuraTF2k26!@timey-db:3306/timey_db"
+        NEXT_SERVER_ACTIONS_ENCRYPTION_KEY: "E1LXKP86V3cT4qgOFRT1NbHebO//9C5NXGhz0HBEMEE="
+    container_name: timey-app
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "3001:3000"
+    environment:
+      DATABASE_URL: mysql://timeaura_user:TimeAuraTF2k26!@timey-db:3306/timey_db
+      NEXTAUTH_SECRET: c0/YLmDsVXx+WUyx0IJw+fgH0toH7+NsXU5m5tGlfZc=
+      NEXTAUTH_URL: https://timentrace.com/
+      NEXT_PUBLIC_APP_URL: https://timentrace.com/
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      NEXT_SERVER_ACTIONS_ENCRYPTION_KEY: "E1LXKP86V3cT4qgOFRT1NbHebO//9C5NXGhz0HBEMEE="
+    depends_on:
+      timey-db:
+        condition: service_healthy
+
+volumes:
+  timey_mysqldata:

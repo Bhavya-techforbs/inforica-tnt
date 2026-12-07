@@ -1,0 +1,50 @@
+name: Deploy Next.js to Ubuntu Docker
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ubuntu-nextjs-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy on Ubuntu server
+    runs-on: self-hosted
+
+    steps:
+      - name: Update code in Docker project folder
+        run: |
+          set -e
+
+          APP_DIR="$HOME/Downloads/docker-sites/stage_tnt"
+
+          if [ ! -d "$APP_DIR/.git" ]; then
+            rm -rf "$APP_DIR"
+            git clone git@github.com:myuser/tech.git "$APP_DIR"
+          else
+            cd "$APP_DIR"
+            git fetch origin main
+            git reset --hard origin/main
+            git clean -fd
+          fi
+
+      - name: Build and restart Next.js container
+        run: |
+          set -e
+
+          cd "$HOME/Downloads/docker-sites"
+
+          docker compose build stage_tnt
+          docker compose up -d stage_tnt
+
+          docker image prune -f
+
+      - name: Show running containers
+        run: |
+          cd "$HOME/Downloads/docker-sites"
+          docker compose ps
+ 

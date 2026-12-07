@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE `TaskComment` 
+    ADD COLUMN `replyToId` INTEGER NULL,
+    ADD COLUMN `reactions` JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    ADD COLUMN `seenBy` JSON NOT NULL DEFAULT (JSON_ARRAY());
